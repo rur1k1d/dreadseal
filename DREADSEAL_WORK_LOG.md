@@ -52,4 +52,9 @@ This file is the execution history for the DreadSeal project. It records what wa
 - Fix done with `python-pro` in `dreadseal/modules/recon/dns_ldap.py`: `run()` now self-guards dry-run, scope and authorization before any resolver contact; SRV-derived hosts are classified and evaluated against scope before A/AAAA lookup and before evidence/finding creation.
 - QA after fix: `pytest -q` -> 90 passed; `ruff check dreadseal tests` -> All checks passed; `mypy dreadseal` -> Success, no issues in 18 source files.
 - Second security-reviewer verdict: security fixes PASS; one LOW docs-truth issue remained (stale test count 85 vs 90). Fixed README and status to 90 tests.
-- Step 6: docs truth pass marked historical Phase 0 numbers as historical and aligned current status to 90 tests, active `recon.dns_ldap`, and the adopted `dns` extra. Final verification passed. Local commit is being created now. No remote, no push.
+- Step 6: docs truth pass marked historical Phase 0 numbers as historical and aligned current status to 90 tests, active `recon.dns_ldap`, and the adopted `dns` extra. Final verification passed. First local commit created: `8f4dc72 feat: bootstrap DreadSeal with passive DNS recon`. No remote, no push.
+
+### Remaining after first local commit
+- Phase 3: GitHub publication only after a separate explicit instruction. No remote is configured and no push is authorized.
+- Later Phase C work: implement real `recon.ad_enum`, `audit.adcs_audit`, `audit.acl_audit`, `recon.smb_enum` and optional `recon.bloodhound_collect` integration metadata, each red-first and read-only by default.
+- Product hardening: CI automation, evidence hashing/tamper-evident export, and additional redaction coverage for novel secret formats.

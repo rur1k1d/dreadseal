@@ -62,7 +62,7 @@ A local `.venv` was created for QA. It is local verification environment only an
 
 ## Current state
 
-- The first local commit is being created on `main`; no remote or push exists.
+- First local commit on `main`: `8f4dc72 feat: bootstrap DreadSeal with passive DNS recon`. No remote or push exists.
 - Phase 0 corrections are in place and local QA is green (90 tests, ruff, mypy, CLI smoke).
 - A local `.venv` exists for QA only; it is not part of the product and should not be treated as a deliverable.
 - GitHub publication remains gated: only after midnight on 2026-12-18 and only after a separate explicit instruction. Local `git init` and a first commit are allowed after green QA, but no remote/push is authorized by this status.

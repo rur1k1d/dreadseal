@@ -2,7 +2,7 @@
 
 Approved: 2026-12-17
 Execution started: 2026-12-17
-Last updated: 2026-12-19 (Phase 2 guardrail fixes completed; local commit pending)
+Last updated: 2026-12-19 (Phase 2 guardrail fixes completed; first local commit created)
 
 This is the active execution plan. Completed work is recorded in `DREADSEAL_STATUS.md`.
 
@@ -11,7 +11,7 @@ This is the active execution plan. Completed work is recorded in `DREADSEAL_STAT
 1. First Phase C module: `recon.dns_ldap`.
 2. Copyright holder stays `Ivan Kryvosheyev` in `LICENSE` and `pyproject.toml`.
 3. DNS resolution uses optional `dnspython>=2.6,<3` in a new `dns` extra. Preflight fails closed when the dependency is missing for a real run. Version, source, license and access date are recorded in `docs/dependencies.md`.
-4. Phase 0 local work and QA happened on 2026-12-17; Phase 2 guardrail fixes were verified on 2026-12-19. GitHub publication happens only after a separate explicit instruction. The first local commit is authorized after green QA; no remote and no push without that explicit instruction.
+4. Phase 0 local work and QA happened on 2026-12-17; Phase 2 guardrail fixes were verified on 2026-12-19. GitHub publication happens only after a separate explicit instruction. The first local commit was created after green QA; no remote and no push without that explicit instruction.
 
 ## Phase 0: corrections before the first module (completed 2026-12-17)
 
@@ -56,10 +56,10 @@ python -m dreadseal run --profile profiles/recon-readonly.yaml --scope-file prof
 
 Local QA note: a `.venv` was created for verification. It is not part of the product.
 
-## Phase 1: local git (ready for the first commit)
+## Phase 1: local git (complete)
 
 - `git init -b main` was completed in the project directory.
-- Review status and diff, then create one commit with a semantic prefix.
+- First commit created: `8f4dc72 feat: bootstrap DreadSeal with passive DNS recon`.
 - No remote, no push, no deploy.
 - GitHub publication gate remains explicit: after midnight on 2026-12-18 and only after a separate explicit instruction.
 
