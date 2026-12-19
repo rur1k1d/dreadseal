@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dreadseal"
+version = "0.1.0"
+description = "Authorized, read-only-first Active Directory security testing toolkit (scaffold)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Ivan Kryvosheyev" }]
+keywords = ["active-directory", "security", "recon", "audit", "defensive"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6.0",
+  "mypy>=1.10",
+  "PyYAML>=6.0",
+]
+yaml = ["PyYAML>=6.0"]
+dns = ["dnspython>=2.6,<3"]
+
+[project.scripts]
+dreadseal = "dreadseal.cli:main"
+
+[tool.setuptools]
+packages = ["dreadseal", "dreadseal.core", "dreadseal.modules", "dreadseal.modules.recon", "dreadseal.modules.report"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["dreadseal"]
+strict = true
+warn_unused_configs = true

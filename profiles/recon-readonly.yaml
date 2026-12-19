@@ -1,0 +1,26 @@
+# Default recon/read-only profile (safe defaults).
+profile: recon-readonly
+description: "Read-only discovery and audit profile. No active or credentialed actions enabled by default."
+
+safety:
+  default_mode: dry_run
+  require_scope_file: true
+  require_authorization: true
+  require_engagement_id: true
+  allow_credentialed_read: false
+  allow_active: false
+  fail_closed: true
+
+modules:
+  include:
+    - recon.dns_ldap
+    - recon.ad_enum
+    - audit.adcs_audit
+    - audit.acl_audit
+    - recon.smb_enum
+  exclude:
+    - recon.bloodhound_collect
+
+output:
+  format: json
+  redact_sensitive: true

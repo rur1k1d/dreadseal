@@ -1,0 +1,27 @@
+# Example scope file (placeholders only). Do not use real production targets here.
+engagement:
+  id: "ENG-EXAMPLE-001"
+  name: "Example Authorized Lab Assessment"
+  authorized_by: "Authorized Owner Name"
+  authorized_at: "2026-01-01T00:00:00Z"
+  notes: "Replace with real engagement metadata for an authorized assessment."
+
+scope:
+  # Explicit allowlist. Only these targets may be evaluated.
+  domains:
+    - "lab.example.internal"
+  hosts:
+    - "dc01.lab.example.internal"
+  ips:
+    - "192.0.2.10"
+  cidrs:
+    - "192.0.2.0/24"
+
+  # Optional explicit denylist (always wins).
+  deny:
+    hosts: []
+    ips: []
+    cidrs: []
+
+limits:
+  max_targets: 64
