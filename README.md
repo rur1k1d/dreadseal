@@ -2,6 +2,8 @@
 
 Authorized Active Directory security testing toolkit.
 
+![DreadSeal cover](docs/img/cover.jpeg)
+
 > **Authorized use only.** DreadSeal is for labs and engagements you own or have explicit written permission to test. Do not use it for unauthorized scanning, access, or misuse. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Status
